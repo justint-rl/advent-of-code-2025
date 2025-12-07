@@ -1,0 +1,14 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "file_processor",
+    srcs = ["lib.go"],
+    importpath = "github.com/justint-rl/advent-of-code-2025/go_libs/file_processor",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "file_processor_test",
+    srcs = ["lib_test.go"],
+    embed = [":file_processor"],
+)
