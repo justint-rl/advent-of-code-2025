@@ -1,0 +1,17 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "secret_entrance",
+    srcs = ["secret_entrance.go"],
+    importpath = "github.com/justint-rl/advent-of-code-2025/day-1/go/secret_entrance",
+    visibility = ["//visibility:public"],
+    deps = ["//day-1/go/model"],
+)
+
+go_library(
+    name = "solution",
+    srcs = ["secret_entrance.go"],
+    importpath = "github.com/justint-rl/advent-of-code-2025/day-1/go/solution",
+    visibility = ["//visibility:public"],
+    deps = ["//day-1/go/model"],
+)
