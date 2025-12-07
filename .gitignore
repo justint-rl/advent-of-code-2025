@@ -1,0 +1,8 @@
+# Bazel
+bazel-advent-of-code-2025
+bazel-bin
+bazel-out
+bazel-testlogs
+
+# Advent of Code
+**input/
