@@ -6,3 +6,6 @@ bazel-testlogs
 
 # Advent of Code
 **input/
+
+# OSX
+**.DS_Store
