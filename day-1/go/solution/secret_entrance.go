@@ -25,26 +25,44 @@ func (s *secretEntranceImpl) Part1(rotations []model.Rotation) int {
 	current_entrance := STARTING_ENTRANCE
 	number_zeroes := 0
 	for _, r := range rotations {
-		fmt.Printf("Current step %d, %+v\n", current_entrance, r)
-		current_entrance = s.processRotation(current_entrance, r)
+		current_entrance, _ = s.processRotation(current_entrance, r)
 		if current_entrance == 0 {
 			number_zeroes += 1
 		}
 	}
-	fmt.Printf("Final step %d\n", current_entrance)
 	return number_zeroes
 }
 
-func (s *secretEntranceImpl) processRotation(entrance int, rotation model.Rotation) int {
+func (s *secretEntranceImpl) processRotation(entrance int, rotation model.Rotation) (int, int) {
+	var newEntrance int = entrance
+	zeroClicks := rotation.Steps / (MAX_ENTRANCE + 1)
+	steps := rotation.Steps % (MAX_ENTRANCE + 1)
 	switch rotation.Direction {
 	case model.Left:
-		entrance = (entrance - rotation.Steps) % (MAX_ENTRANCE + 1)
+		newEntrance = entrance - steps
 	case model.Right:
-		entrance = (entrance + rotation.Steps) % (MAX_ENTRANCE + 1)
+		newEntrance = entrance + steps
 	}
-	return entrance
+	if entrance > 0 && newEntrance <= 0 {
+		zeroClicks += 1
+	}
+	zeroClicks += newEntrance / (MAX_ENTRANCE + 1)
+	newEntrance = ((MAX_ENTRANCE + 1) + newEntrance) % (MAX_ENTRANCE + 1)
+	return newEntrance, zeroClicks
 }
 
-func (s *secretEntranceImpl) Part2(data []model.Rotation) int {
-	return 0
+func (s *secretEntranceImpl) Part2(rotations []model.Rotation) int {
+	// Need to change to support rotations that could go N rotations > 100
+	currentEntrance := STARTING_ENTRANCE
+	numberZeroClicks := 0
+	for _, r := range rotations {
+		if r.Steps <= 0 {
+			continue
+		}
+		newEntrance, zeroClicks := s.processRotation(currentEntrance, r)
+		fmt.Println(r, currentEntrance, newEntrance, zeroClicks)
+		numberZeroClicks += zeroClicks
+		currentEntrance = newEntrance
+	}
+	return numberZeroClicks
 }
